@@ -1,0 +1,80 @@
+{
+  "slug": "freelance-usd-pricing-mena-global",
+  "publishedAt": "2026-12-14T01:20:00.000Z",
+  "readTimeMin": 4,
+  "relatedCalcSlug": "freelance-rate",
+  "locales": {
+    "en": {
+      "title": "Global Freelance Rate & Project Pricing Framework",
+      "subtitle": "Turn your monthly net income goal into sustainable hourly, day, and fixed-project rates without undercharging.",
+      "keyFormula": "Hourly Rate = (Target Annual Net / (1 − Overhead%)) / ((52 − Vacation) × BillableHrs)",
+      "sections": [
+        { "heading": "1. Account for Non-Billable Reality", "body": "Proposals, calls, invoicing, and learning consume roughly 25%–35% of a freelancer's week. Pricing only against 40 billable hours/week creates silent burnout." },
+        { "heading": "2. Quote Fixed Projects with a 20% Scope Buffer", "body": "Convert hourly targets into fixed milestone quotes by adding a 20% buffer for revision rounds and client feedback." }
+      ]
+    },
+    "ar": {
+      "title": "دليل تسعير العمل الحر والمشاريع للمستقلين في مصر والخليج والعالم",
+      "subtitle": "حوّل هدفك الشهري الصافي إلى سعر ساعة ويوم ومشروع مستدام بالدولار أو عملتك المحلية دون خسارة.",
+      "keyFormula": "Hourly Rate = (Target Annual Net / (1 − Overhead%)) / ((52 − Vacation) × BillableHrs)",
+      "sections": [
+        { "heading": "١. احسب الساعات المدفوعة فعلياً فقط", "body": "التسويق والمكالمات والتعديلات تستهلك 25% إلى 35% من أسبوعك. اعتمد 25–30 ساعة مدفوعة أسبوعياً فقط عند تسعير ساعتك." },
+        { "heading": "٢. هامش أمان 20% لعروض الأسعار الثابتة", "body": "عند الاتفاق على مشروع بميزانية ثابتة، اضرب الساعات المقدرة في سعرك المستدام وأضف 20% لتغطية المراجعات." }
+      ]
+    },
+    "es": {
+      "title": "Guía para Calcular Tarifas Freelance y Presupuestos Rentables",
+      "subtitle": "Convierte tu ingreso neto objetivo en tarifa por hora y por proyecto sin regalar tu tiempo.",
+      "keyFormula": "Tarifa = (Neto Anual / (1 − Gastos%)) / ((52 − Vacaciones) × HorasFacturables)",
+      "sections": [
+        { "heading": "1. Tiempo Administrativo No Facturable", "body": "Ventas, presupuestos y administración ocupan alrededor del 30% de tu semana laboral." },
+        { "heading": "2. Margen del 20% en Presupuestos Cerrados", "body": "Protege tu rentabilidad ante revisiones imprevistas del cliente." }
+      ]
+    },
+    "fr": {
+      "title": "Méthode Complète pour Calculer son TJM & Tarif Horaire Freelance",
+      "subtitle": "Passez de votre objectif de revenu net à un TJM solide intégrant congés, charges et prospection.",
+      "keyFormula": "Taux = (Net Annuel / (1 − Charges%)) / ((52 − Congés) × HeuresFacturées)",
+      "sections": [
+        { "heading": "1. Intégrer les Heures Non Facturées", "body": "La prospection et l’administratif représentent 25 % à 35 % de l’activité d’un indépendant." },
+        { "heading": "2. Sécuriser le Forfait (+20 %)", "body": "Ajoutez toujours une marge de sécurité pour les allers-retours de révision." }
+      ]
+    },
+    "de": {
+      "title": "Praxis-Guide: Freelancer-Stundensatz & Tagessatz richtig kalkulieren",
+      "subtitle": "So berechnen Sie Stundensatz, Tagessatz und Projektpauschalen sauber vom Nettoziel ausgehend.",
+      "keyFormula": "Stundensatz = (Jahresnetto / (1 − Abgaben%)) / ((52 − Urlaub) × FakturierbareStd)",
+      "sections": [
+        { "heading": "1. Realistische Auslastung ansetzen", "body": "Nur rund zwei Drittel der Arbeitszeit sind direkt an Kunden abrechenbar." },
+        { "heading": "2. 20 % Puffer bei Festpreisen", "body": "Schützt zuverlässig vor unerwartetem Abstimmungsaufwand." }
+      ]
+    },
+    "pt": {
+      "title": "Guia Prático de Precificação: Valor/Hora e Orçamentos Freelancer",
+      "subtitle": "Transforme sua meta líquida mensal em cobrança sustentável por hora, dia ou projeto.",
+      "keyFormula": "Valor/Hora = (Líquido Anual / (1 − Custos%)) / ((52 − Férias) × HorasFaturáveis)",
+      "sections": [
+        { "heading": "1. Inclua Horas Comerciais e Férias", "body": "Somente cerca de 65% a 75% do tempo semanal vira faturamento direto." },
+        { "heading": "2. Margem de 20% em Escopo Fechado", "body": "Evita prejuízo quando o projeto exige rodadas extras de ajustes." }
+      ]
+    },
+    "hi": {
+      "title": "फ्रीलांस प्रति घंटा दर और प्रोजेक्ट मूल्य निर्धारण गाइड",
+      "subtitle": "छुट्टियों, टैक्स और एडमिन समय को जोड़कर टिकाऊ फ्रीलांस रेट तय करें।",
+      "keyFormula": "Hourly = (Annual Net / (1 − Overhead%)) / ((52 − Vacation) × BillableHrs)",
+      "sections": [
+        { "heading": "1. गैर-बिलिंग समय गिनें", "body": "क्लाइंट कॉल और मार्केटिंग में सप्ताह का ~30% समय लगता है।" },
+        { "heading": "2. फिक्स्ड प्रोजेक्ट में 20% बफर", "body": "अतिरिक्त बदलावों से मुनाफा बचाने के लिए अनिवार्य है।" }
+      ]
+    },
+    "ja": {
+      "title": "フリーランス適正時給・案件見積り設計ガイド",
+      "subtitle": "目標手取りから逆算し、非稼働時間・税金・予備費を含めた持続可能な単価を導きます。",
+      "keyFormula": "適正時給 = (目標手取り年額 / (1 − 経費税率)) / ((52 − 休暇週) × 稼働時間/週)",
+      "sections": [
+        { "heading": "1. 稼働率65〜70%を前提にする", "body": "営業・事務・学習時間を含めると請求可能な時間は週25〜30時間程度になります。" },
+        { "heading": "2. 一括案件には20%の予備枠を加える", "body": "仕様変更や修正対応による実質時給の低下を防ぎます。" }
+      ]
+    }
+  }
+}

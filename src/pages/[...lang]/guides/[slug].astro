@@ -1,0 +1,102 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import ShareBar from '@/components/ShareBar.astro';
+import { LANGUAGES, getLocalizedPath, type LangCode } from '@/config/languages';
+import { SITE_CONFIG } from '@/config/site';
+import { UI_STRINGS } from '@/i18n/ui';
+import { getAllGuides } from '@/lib/content';
+import { getCalculatorBySlug } from '@/i18n/calculators';
+import type { GuideEntry } from '@/types/content';
+
+export function getStaticPaths() {
+  const guides = getAllGuides();
+  const paths: Array<{
+    params: { lang: string | undefined; slug: string };
+    props: { lang: LangCode; guide: GuideEntry };
+  }> = [];
+
+  for (const lang of LANGUAGES) {
+    for (const guide of guides) {
+      paths.push({
+        params: { lang: lang === 'en' ? undefined : lang, slug: guide.slug },
+        props: { lang, guide },
+      });
+    }
+  }
+  return paths;
+}
+
+const { lang, guide } = Astro.props as { lang: LangCode; guide: GuideEntry };
+const ui = UI_STRINGS[lang];
+const loc = guide.locales[lang] || guide.locales.en;
+const basePath = `/guides/${guide.slug}`;
+const pageUrl = new URL(getLocalizedPath(lang, basePath), SITE_CONFIG.url).toString();
+const relatedCalc = getCalculatorBySlug(guide.relatedCalcSlug);
+
+const guideSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: loc.title,
+  description: loc.subtitle,
+  datePublished: guide.publishedAt,
+  inLanguage: lang,
+  mainEntityOfPage: pageUrl,
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+  },
+};
+---
+
+<BaseLayout
+  title={loc.title}
+  description={loc.subtitle}
+  lang={lang}
+  basePath={basePath}
+  ogType="article"
+  jsonLd={guideSchema}
+>
+  <article class="panel" style="max-width: 860px; margin: 0 auto; padding: 1.8rem;">
+    <span class="badge-soft" style="margin-bottom:0.7rem; display:inline-block;">
+      {guide.readTimeMin} {ui.readTimeSuffix}
+    </span>
+    <h1 style="margin:0 0 0.6rem; font-size:clamp(1.5rem, 3vw, 2.15rem);">{loc.title}</h1>
+    <p style="color:var(--text-muted); margin-bottom:1.25rem;">{loc.subtitle}</p>
+
+    <div class="smart-insight-card" style="margin-bottom:1.4rem;">
+      <div class="smart-badge">{ui.keyFormulaLabel}</div>
+      <code class="mono-num" style="font-size:0.9rem; word-break:break-word;">{loc.keyFormula}</code>
+    </div>
+
+    {loc.sections.map((sec) => (
+      <section style="margin-bottom:1.35rem;">
+        <h2 style="font-size:1.18rem; margin-bottom:0.45rem;">{sec.heading}</h2>
+        <p style="margin:0; color:var(--text-muted);">{sec.body}</p>
+      </section>
+    ))}
+
+    {relatedCalc && (
+      <div class="panel" style="background:var(--bg-elevated); display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-top:1.25rem;">
+        <div>
+          <strong style="display:block;">{relatedCalc.shortTitle[lang]}</strong>
+          <span style="font-size:0.84rem; color:var(--text-muted);">{relatedCalc.description[lang]}</span>
+        </div>
+        <a href={getLocalizedPath(lang, `/calc/${relatedCalc.slug}`)} class="btn btn-primary">
+          {ui.tryRelatedCalc}
+        </a>
+      </div>
+    )}
+
+    <AdSlot slot="inArticleNative" />
+
+    <ShareBar
+      title={loc.title}
+      url={pageUrl}
+      shareLabel={ui.shareTitle}
+      copyLabel={ui.copyLink}
+      copiedLabel={ui.copiedLabel}
+    />
+  </article>
+</BaseLayout>

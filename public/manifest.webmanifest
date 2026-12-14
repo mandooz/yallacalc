@@ -1,0 +1,22 @@
+{
+  "name": "YallaCalc — Global Smart Calculators",
+  "short_name": "YallaCalc",
+  "description": "Precision multi-currency finance, FX, salary, creator, health, and AI cost calculators in 8 languages with instant smart analysis.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

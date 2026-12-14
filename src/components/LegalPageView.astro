@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { LEGAL_CONTENT, type LegalLocalePack } from '@/i18n/legal';
+import type { LangCode } from '@/config/languages';
+
+interface Props {
+  lang: LangCode;
+  pageKey: keyof LegalLocalePack;
+  basePath: string;
+}
+
+const { lang, pageKey, basePath } = Astro.props;
+const content = LEGAL_CONTENT[lang][pageKey];
+---
+
+<BaseLayout
+  title={content.title}
+  description={content.description}
+  lang={lang}
+  basePath={basePath}
+>
+  <article class="panel" style="max-width: 820px; margin: 0 auto; padding: 1.8rem;">
+    <h1 style="margin-top:0;">{content.title}</h1>
+    <p style="color:var(--text-muted); margin-bottom:1.5rem;">{content.description}</p>
+    {content.sections.map((sec) => (
+      <section style="margin-bottom:1.35rem;">
+        <h2 style="font-size:1.18rem; margin-bottom:0.45rem;">{sec.heading}</h2>
+        <p style="margin:0; color:var(--text-muted);">{sec.body}</p>
+      </section>
+    ))}
+  </article>
+</BaseLayout>

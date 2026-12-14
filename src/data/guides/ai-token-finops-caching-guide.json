@@ -1,0 +1,80 @@
+{
+  "slug": "ai-token-finops-caching-guide",
+  "publishedAt": "2026-12-14T01:00:00.000Z",
+  "readTimeMin": 4,
+  "relatedCalcSlug": "ai-token-cost",
+  "locales": {
+    "en": {
+      "title": "AI FinOps Guide: Cutting LLM API Bills with Model Routing & Prompt Caching",
+      "subtitle": "Practical architecture benchmarks comparing Gemini Flash-Lite, flagship APIs, and local Ollama deployments.",
+      "keyFormula": "Monthly Cost = Requests/mo × ((Input × (1 − 0.75 × CacheHit)) × PriceIn + Output × PriceOut)",
+      "sections": [
+        { "heading": "1. Tiered Model Routing", "body": "Send 80% of routine extraction, classification, and formatting traffic to Flash-Lite models and reserve flagship reasoning models for complex synthesis." },
+        { "heading": "2. Prompt Caching + Self-Hosting", "body": "Static system instructions and shared documents benefit from ~75% cached input discounts, while predictable batch jobs can run free locally." }
+      ]
+    },
+    "ar": {
+      "title": "دليل خفض تكلفة الـ AI API عبر توزيع النماذج وPrompt Caching",
+      "subtitle": "كيف تقلص فاتورة Gemini وOpenAI وClaude بنسبة تتجاوز 80% دون المساس بجودة المنتج.",
+      "keyFormula": "Monthly Cost = Requests/mo × ((Input × (1 − 0.75 × CacheHit)) × PriceIn + Output × PriceOut)",
+      "sections": [
+        { "heading": "١. توزيع المهام حسب الذكاء المطلوب", "body": "توجيه مهام التصنيف والتلخيص والـ JSON إلى Gemini 3.5 Flash-Lite يخفض التكلفة بأكثر من 85% مقارنة بالاعتماد الكامل على النماذج الثقيلة." },
+        { "heading": "٢. تفعيل Prompt Caching والتشغيل المحلي", "body": "تخزين التعليمات الثابتة في الكاش يوفر ~75% من تكلفة الإدخال، بينما يتيح Ollama تشغيل المهام الدفعية مجاناً على جهازك." }
+      ]
+    },
+    "es": {
+      "title": "Guía FinOps de IA: Ahorra hasta 85% con Enrutamiento y Caché de Prompts",
+      "subtitle": "Cómo combinar modelos Gemini Flash-Lite, APIs premium y modelos locales Ollama.",
+      "keyFormula": "Costo = Peticiones × ((Input × (1 − 0.75 × Cache)) × P_in + Output × P_out)",
+      "sections": [
+        { "heading": "1. Enrutamiento Inteligente", "body": "Usa modelos ligeros para el 80% de tareas estructuradas y reserva los modelos pesados para razonamiento profundo." },
+        { "heading": "2. Caché de Contexto", "body": "Los prompts de sistema repetidos obtienen ~75% de descuento al servirse desde caché." }
+      ]
+    },
+    "fr": {
+      "title": "Guide FinOps IA : Réduire ses Coûts API via Routage & Prompt Caching",
+      "subtitle": "Arbitrez efficacement entre Gemini Flash-Lite, modèles phares et hébergement local Ollama.",
+      "keyFormula": "Coût = Requêtes × ((Entrée × (1 − 0.75 × Cache)) × P_in + Sortie × P_out)",
+      "sections": [
+        { "heading": "1. Routage Multi-Modèles", "body": "Confiez l’extraction et la synthèse aux modèles légers pour préserver vos marges SaaS." },
+        { "heading": "2. Mise en Cache & Auto-Hébergement", "body": "Le cache réduit ~75 % du coût des instructions fixes." }
+      ]
+    },
+    "de": {
+      "title": "KI-FinOps-Leitfaden: LLM-API-Kosten durch Routing & Caching senken",
+      "subtitle": "Wirtschaftlicher Vergleich zwischen Gemini Flash-Lite, Flaggschiffen und lokalem Ollama.",
+      "keyFormula": "Kosten = Anfragen × ((Input × (1 − 0.75 × Cache)) × P_in + Output × P_out)",
+      "sections": [
+        { "heading": "1. Gestaffeltes Routing", "body": "Routineaufgaben auf Flash-Lite-Modelle zu lenken senkt die monatliche API-Rechnung um ein Vielfaches." },
+        { "heading": "2. Prompt Caching nutzen", "body": "Wiederkehrende Kontexte sparen rund 75 % bei den Eingabe-Token." }
+      ]
+    },
+    "pt": {
+      "title": "Guia de FinOps para IA: Reduza Custos com Roteamento e Cache",
+      "subtitle": "Compare Gemini Flash-Lite, APIs avançadas e modelos locais gratuitos na prática.",
+      "keyFormula": "Custo = Requisições × ((Entrada × (1 − 0.75 × Cache)) × P_in + Saída × P_out)",
+      "sections": [
+        { "heading": "1. Roteamento de Modelos", "body": "Reserve modelos caros apenas para raciocínio complexo e use modelos leves para escala." },
+        { "heading": "2. Cache de Prompts", "body": "Prompts repetidos em cache custam cerca de 75% menos." }
+      ]
+    },
+    "hi": {
+      "title": "AI FinOps गाइड: मॉडल रूटिंग और प्रॉम्प्ट कैशिंग से API खर्च घटाएं",
+      "subtitle": "Gemini Flash-Lite, फ्लैगशिप API और फ्री लोकल Ollama की लागत तुलना।",
+      "keyFormula": "Cost = Requests × ((Input × (1 − 0.75 × Cache)) × P_in + Output × P_out)",
+      "sections": [
+        { "heading": "1. स्मार्ट मॉडल रूटिंग", "body": "80% रूटीन कार्यों को हल्के और तेज़ मॉडलों पर चलाकर भारी बचत करें।" },
+        { "heading": "2. प्रॉम्प्ट कैशिंग", "body": "बार-बार उपयोग होने वाले सिस्टम निर्देशों पर ~75% लागत कम होती है।" }
+      ]
+    },
+    "ja": {
+      "title": "AI FinOps実践ガイド：モデル振り分けとキャッシュでAPI料金を劇的削減",
+      "subtitle": "Gemini Flash-Lite・上位モデル・ローカルOllamaの最適なコスト配分。",
+      "keyFormula": "月額 = リクエスト数 × ((入力 × (1 − 0.75 × キャッシュ率)) × 単価In + 出力 × 単価Out)",
+      "sections": [
+        { "heading": "1. タスク難易度別のモデルルーティング", "body": "構造化抽出や要約をFlash-Liteへ任せるだけで月間請求額を80%以上削減できます。" },
+        { "heading": "2. プロンプトキャッシュの活用", "body": "共通システムプロンプトの入力単価を約75%抑えられます。" }
+      ]
+    }
+  }
+}

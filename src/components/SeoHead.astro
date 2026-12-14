@@ -1,0 +1,133 @@
+---
+import { SITE_CONFIG } from '@/config/site';
+import { ADS_CONFIG } from '@/config/ads';
+import {
+  LANGUAGES,
+  LANGUAGE_META,
+  getLocalizedPath,
+  type LangCode,
+} from '@/config/languages';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: LangCode;
+  basePath: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  noindex?: boolean;
+  includeHreflang?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  lang,
+  basePath,
+  ogType = 'website',
+  ogImage = SITE_CONFIG.defaultOgImage,
+  noindex = false,
+  includeHreflang = true,
+  jsonLd,
+} = Astro.props;
+
+const canonicalPath = getLocalizedPath(lang, basePath);
+const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.url).toString();
+const fullTitle = title === SITE_CONFIG.name ? title : `${title} | ${SITE_CONFIG.name}`;
+const resolvedOgImage = ogImage.startsWith('http')
+  ? ogImage
+  : new URL(ogImage, SITE_CONFIG.url).toString();
+
+const defaultWebsiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_CONFIG.name,
+  url: SITE_CONFIG.url,
+  inLanguage: lang,
+  description,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE_CONFIG.url}${getLocalizedPath(lang, '/')}?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const schemas = jsonLd
+  ? Array.isArray(jsonLd)
+    ? jsonLd
+    : [jsonLd]
+  : [defaultWebsiteSchema];
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+<meta
+  name="robots"
+  content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+/>
+
+{includeHreflang && LANGUAGES.map((code) => (
+  <link
+    rel="alternate"
+    hreflang={LANGUAGE_META[code].hreflang}
+    href={new URL(getLocalizedPath(code, basePath), SITE_CONFIG.url).toString()}
+  />
+))}
+{includeHreflang && (
+  <link
+    rel="alternate"
+    hreflang="x-default"
+    href={new URL(getLocalizedPath('en', basePath), SITE_CONFIG.url).toString()}
+  />
+)}
+
+<!-- Open Graph -->
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:site_name" content={SITE_CONFIG.name} />
+<meta property="og:locale" content={LANGUAGE_META[lang].ogLocale} />
+{LANGUAGES.filter((c) => c !== lang).map((c) => (
+  <meta property="og:locale:alternate" content={LANGUAGE_META[c].ogLocale} />
+))}
+<meta property="og:image" content={resolvedOgImage} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={resolvedOgImage} />
+
+<!-- PWA & Icons -->
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/images/logo.png" />
+<meta name="theme-color" content="#0f766e" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<!-- Sitemap & RSS -->
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="application/rss+xml" title={`${SITE_CONFIG.name} RSS`} href="/rss.xml" />
+
+<!-- Optional Google AdSense Auto-Script -->
+{ADS_CONFIG.googleAdsense.enabled && ADS_CONFIG.googleAdsense.publisherId && (
+  <>
+    <meta name="google-adsense-account" content={ADS_CONFIG.googleAdsense.publisherId} />
+    <script
+      async
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS_CONFIG.googleAdsense.publisherId}`}
+      crossorigin="anonymous"
+    />
+  </>
+)}
+
+<!-- Structured Data (JSON-LD) -->
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

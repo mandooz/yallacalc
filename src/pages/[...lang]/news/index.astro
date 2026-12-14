@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ShareBar from '@/components/ShareBar.astro';
+import { getLangStaticPaths } from '@/lib/routes';
+import { getLocalizedPath, LANGUAGE_META, type LangCode } from '@/config/languages';
+import { SITE_CONFIG } from '@/config/site';
+import { UI_STRINGS } from '@/i18n/ui';
+import { getAllTrends } from '@/lib/content';
+import { formatFxDate } from '@/lib/rates';
+
+export function getStaticPaths() {
+  return getLangStaticPaths();
+}
+
+const { lang } = Astro.props as { lang: LangCode };
+const ui = UI_STRINGS[lang];
+const trends = getAllTrends();
+const pageUrl = new URL(getLocalizedPath(lang, '/news'), SITE_CONFIG.url).toString();
+---
+
+<BaseLayout
+  title={ui.homeTrendsTitle}
+  description={ui.homeTrendsSub}
+  lang={lang}
+  basePath="/news"
+>
+  <section class="panel" style="margin-bottom:1.5rem;">
+    <h1 style="margin:0 0 0.45rem; font-size:clamp(1.6rem, 3vw, 2.15rem);">{ui.homeTrendsTitle}</h1>
+    <p style="margin:0; color:var(--text-muted);">{ui.homeTrendsSub}</p>
+  </section>
+
+  <section class="content-grid">
+    {trends.map((item) => {
+      const loc = item.locales[lang] || item.locales.en;
+      return (
+        <article class="editorial-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="badge-soft">{item.category}</span>
+            <span style="font-size:0.76rem; color:var(--text-muted);">
+              {formatFxDate(item.publishedAt, LANGUAGE_META[lang].intlLocale)}
+            </span>
+          </div>
+          <h3>
+            <a href={getLocalizedPath(lang, `/news/${item.slug}`)} style="color:inherit;">
+              {loc.title}
+            </a>
+          </h3>
+          <p>{loc.whyItMatters}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:0.25rem;">
+            <a href={getLocalizedPath(lang, `/news/${item.slug}`)} style="font-size:0.84rem; font-weight:700;">
+              {ui.readMore}
+            </a>
+            <a href={getLocalizedPath(lang, `/calc/${item.relatedCalcSlug}`)} class="badge-soft">
+              {ui.tryRelatedCalc}
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <ShareBar
+    title={ui.homeTrendsTitle}
+    url={pageUrl}
+    shareLabel={ui.shareTitle}
+    copyLabel={ui.copyLink}
+    copiedLabel={ui.copiedLabel}
+  />
+</BaseLayout>

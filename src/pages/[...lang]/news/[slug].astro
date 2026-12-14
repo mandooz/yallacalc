@@ -1,0 +1,115 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import ShareBar from '@/components/ShareBar.astro';
+import SvgIcon from '@/components/SvgIcon.astro';
+import { LANGUAGES, LANGUAGE_META, getLocalizedPath, type LangCode } from '@/config/languages';
+import { SITE_CONFIG } from '@/config/site';
+import { UI_STRINGS } from '@/i18n/ui';
+import { getAllTrends } from '@/lib/content';
+import { getCalculatorBySlug } from '@/i18n/calculators';
+import { formatFxDate } from '@/lib/rates';
+import type { TrendEntry } from '@/types/content';
+
+export function getStaticPaths() {
+  const trends = getAllTrends();
+  const paths: Array<{
+    params: { lang: string | undefined; slug: string };
+    props: { lang: LangCode; trend: TrendEntry };
+  }> = [];
+
+  for (const lang of LANGUAGES) {
+    for (const trend of trends) {
+      paths.push({
+        params: { lang: lang === 'en' ? undefined : lang, slug: trend.slug },
+        props: { lang, trend },
+      });
+    }
+  }
+  return paths;
+}
+
+const { lang, trend } = Astro.props as { lang: LangCode; trend: TrendEntry };
+const ui = UI_STRINGS[lang];
+const loc = trend.locales[lang] || trend.locales.en;
+const basePath = `/news/${trend.slug}`;
+const pageUrl = new URL(getLocalizedPath(lang, basePath), SITE_CONFIG.url).toString();
+const relatedCalc = getCalculatorBySlug(trend.relatedCalcSlug);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: loc.title,
+  description: loc.whyItMatters,
+  datePublished: trend.publishedAt,
+  inLanguage: lang,
+  mainEntityOfPage: pageUrl,
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+  },
+};
+---
+
+<BaseLayout
+  title={loc.title}
+  description={loc.whyItMatters}
+  lang={lang}
+  basePath={basePath}
+  ogType="article"
+  jsonLd={articleSchema}
+>
+  <article class="panel" style="max-width: 860px; margin: 0 auto; padding: 1.8rem;">
+    <div style="display:flex; gap:0.55rem; flex-wrap:wrap; align-items:center; margin-bottom:0.75rem;">
+      <span class="badge-soft">{trend.category}</span>
+      <span style="font-size:0.8rem; color:var(--text-muted);">
+        {ui.publishedLabel}: {formatFxDate(trend.publishedAt, LANGUAGE_META[lang].intlLocale)}
+      </span>
+      <span style="font-size:0.8rem; color:var(--text-muted);">
+        · {ui.sourceLabel}: {trend.sourceName}
+      </span>
+    </div>
+
+    <h1 style="margin:0 0 1rem; font-size:clamp(1.5rem, 3vw, 2.15rem);">{loc.title}</h1>
+
+    <div class="smart-insight-card" style="margin-bottom:1.25rem;">
+      <div class="smart-badge">
+        <SvgIcon name="sparkles" size={14} />
+        <span>{ui.whyItMatters}</span>
+      </div>
+      <p style="margin:0; font-weight:600;">{loc.whyItMatters}</p>
+    </div>
+
+    <p style="font-size:1.02rem; color:var(--text); margin-bottom:1.25rem;">{loc.summary}</p>
+
+    <h2 style="font-size:1.2rem; margin-bottom:0.65rem;">{ui.keyTakeaways}</h2>
+    <ul class="smart-list" style="font-size:0.95rem; margin-bottom:1.5rem;">
+      {loc.takeaways.map((t) => (
+        <li>{t}</li>
+      ))}
+    </ul>
+
+    {relatedCalc && (
+      <div class="panel" style="background:var(--bg-elevated); display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+        <div>
+          <strong style="display:block;">{relatedCalc.shortTitle[lang]}</strong>
+          <span style="font-size:0.84rem; color:var(--text-muted);">{relatedCalc.description[lang]}</span>
+        </div>
+        <a href={getLocalizedPath(lang, `/calc/${relatedCalc.slug}`)} class="btn btn-primary">
+          {ui.tryRelatedCalc}
+        </a>
+      </div>
+    )}
+
+    <AdSlot slot="inArticleNative" />
+
+    <ShareBar
+      title={loc.title}
+      url={pageUrl}
+      shareLabel={ui.shareTitle}
+      copyLabel={ui.copyLink}
+      copiedLabel={ui.copiedLabel}
+    />
+  </article>
+</BaseLayout>

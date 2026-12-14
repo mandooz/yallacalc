@@ -1,0 +1,89 @@
+{
+  "slug": "2026-12-14-remote-freelance-global-rates",
+  "category": "Creator Economy",
+  "publishedAt": "2026-12-14T01:40:00.000Z",
+  "sourceName": "YallaCalc Remote Work Desk",
+  "relatedCalcSlug": "freelance-rate",
+  "locales": {
+    "en": {
+      "title": "Global Remote Freelancing: Calculating Sustainable Hourly & Project Quotes",
+      "whyItMatters": "Nearly half of solo consultants overlook non-billable sales time, hardware upgrades, and vacation weeks—resulting in 30% underpricing.",
+      "summary": "Building a 65%–70% billable utilization assumption plus a 20% project scope buffer ensures independent developers, designers, and marketers hit their true annual net goals.",
+      "takeaways": [
+        "Never divide target monthly pay by 160 total hours—only ~105–115 hours are billable.",
+        "Always add a 15%–20% revision buffer when quoting fixed-price deliverables.",
+        "Quote international clients transparently in USD or EUR alongside local equivalents."
+      ]
+    },
+    "ar": {
+      "title": "العمل الحر العالمي: كيف تسعّر ساعتك ومشاريعك بالدولار دون خسارة؟",
+      "whyItMatters": "أكثر من نصف المستقلين ينسون احتساب ساعات التسويق والإجازات وضرائبهم وتكلفة الأجهزة، مما يؤدي لتسعير أقل من المستحق بـ 30%.",
+      "summary": "بافتراض نسبة ساعات مدفوعة واقعية (65%–70%) وإضافة هامش أمان 20% للمشاريع الثابتة، تضمن تحقيق صافي دخلك المستهدف شهرياً سواء للعملاء في الخليج أو أمريكا وأوروبا.",
+      "takeaways": [
+        "لا تقسم دخلك الشهري على 160 ساعة؛ الساعات الفوترة الفعلية تقارب 105–115 ساعة.",
+        "أضف 15%–20% هامش تعديلات عند تسعير أي مشروع بسعر ثابت.",
+        "تأكد من المعادل بالدولار واليورو قبل إرسال عرض السعر للعملاء الدوليين."
+      ]
+    },
+    "es": {
+      "title": "Freelance Global: Cómo Calcular Tarifas Sostenibles en USD y Moneda Local",
+      "whyItMatters": "Ignorar tiempo administrativo no facturable y vacaciones suele provocar tarifas un 30% por debajo de lo sostenible.",
+      "summary": "Ajustar tu ocupación real al 65%–70% y añadir 20% de margen en proyectos cerrados protege tu rentabilidad anual.",
+      "takeaways": [
+        "No dividas tu meta mensual entre 160 horas.",
+        "Incluye 20% de colchón para cambios en presupuestos cerrados.",
+        "Calcula tu tarifa equivalente en USD para clientes globales."
+      ]
+    },
+    "fr": {
+      "title": "Freelance International : Calculer un TJM Durable Sans Sous-Facturer",
+      "whyItMatters": "Oublier prospection, congés et charges sociales conduit souvent à sous-facturer de 30 %.",
+      "summary": "Modéliser un taux facturable réaliste de 65 à 70 % sécurise votre revenu net annuel.",
+      "takeaways": [
+        "Ne divisez pas votre objectif mensuel par 160 heures.",
+        "Ajoutez 20 % de marge sur les projets au forfait.",
+        "Comparez votre TJM en EUR et en USD."
+      ]
+    },
+    "de": {
+      "title": "Globales Freelancing: Nachhaltige Stunden- und Tagessätze kalkulieren",
+      "whyItMatters": "Ohne Einrechnung von Akquise, Urlaub und Ausfallzeiten liegen Tagessätze oft 30 % zu niedrig.",
+      "summary": "Mit einer realistischen Auslastung von 65–70 % und 20 % Puffer bei Festpreisen erreichen Selbstständige ihr Nettoziel verlässlich.",
+      "takeaways": [
+        "Nur rund 105–115 Stunden pro Monat sind fakturierbar.",
+        "Festpreise stets mit 20 % Änderungspuffer kalkulieren.",
+        "Internationale Kundenpreise direkt in USD gegenprüfen."
+      ]
+    },
+    "pt": {
+      "title": "Trabalho Remoto Global: Como Precificar Hora e Projetos em Dólar",
+      "whyItMatters": "Esquecer horas não faturáveis, impostos e férias faz freelancers cobrarem 30% menos que o necessário.",
+      "summary": "Trabalhar com ocupação real de 65%–70% e margem de 20% garante renda líquida consistente.",
+      "takeaways": [
+        "Considere apenas ~110 horas faturáveis por mês.",
+        "Adicione 20% de reserva técnica em escopos fechados.",
+        "Converta seu valor/hora para USD com câmbio atualizado."
+      ]
+    },
+    "hi": {
+      "title": "ग्लोबल रिमोट फ्रीलांसिंग: USD और INR में सही प्रति घंटा रेट कैसे तय करें?",
+      "whyItMatters": "मार्केटिंग और छुट्टियों के बिना बिल वाले घंटों को न गिनने से फ्रीलांसर अक्सर 30% कम चार्ज करते हैं।",
+      "summary": "65%–70% बिलिंग उपयोग और 20% प्रोजेक्ट बफर जोड़कर आप अपना वार्षिक शुद्ध लक्ष्य आसानी से हासिल कर सकते हैं।",
+      "takeaways": [
+        "महीने के 160 नहीं, केवल ~110 घंटे ही बिल किए जाते हैं।",
+        "फिक्स्ड प्रोजेक्ट में 20% रिवीजन बफर रखें।",
+        "ग्लोबल क्लाइंट के लिए USD समतुल्य दर जांचें।"
+      ]
+    },
+    "ja": {
+      "title": "グローバル・フリーランス：赤字にならない適正時給と案件見積りの計算式",
+      "whyItMatters": "営業・事務・休暇を差し引かずに時給を計算すると、実際の必要単価より30%以上安くなりやすいです。",
+      "summary": "稼働率65〜70%と一括案件20%バッファを織り込むことで、手取り目標を安定して達成できます。",
+      "takeaways": [
+        "月160時間ではなく実請求可能時間は約105〜115時間で見積もる。",
+        "固定報酬案件には20%の仕様変更バッファを加える。",
+        "海外案件向けにドル換算時給も同時に把握しよう。"
+      ]
+    }
+  }
+}

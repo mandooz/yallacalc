@@ -1,0 +1,13 @@
+---
+import LegalPageView from '@/components/LegalPageView.astro';
+import { getLangStaticPaths } from '@/lib/routes';
+import type { LangCode } from '@/config/languages';
+
+export function getStaticPaths() {
+  return getLangStaticPaths();
+}
+
+const { lang } = Astro.props as { lang: LangCode };
+---
+
+<LegalPageView lang={lang} pageKey="privacy" basePath="/privacy-policy" />

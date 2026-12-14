@@ -1,0 +1,402 @@
+---
+import '@/styles/global.css';
+import SeoHead from '@/components/SeoHead.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import SvgIcon from '@/components/SvgIcon.astro';
+import { SITE_CONFIG, CALCULATOR_CATEGORIES } from '@/config/site';
+import { ADS_CONFIG } from '@/config/ads';
+import {
+  LANGUAGES,
+  LANGUAGE_META,
+  getLocalizedPath,
+  type LangCode,
+} from '@/config/languages';
+import { UI_STRINGS } from '@/i18n/ui';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: LangCode;
+  basePath: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  noindex?: boolean;
+  includeHreflang?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const props = Astro.props;
+const { lang, basePath } = props;
+const ui = UI_STRINGS[lang];
+const dir = LANGUAGE_META[lang].dir;
+const currentYear = new Date().getFullYear();
+
+const homeHref = getLocalizedPath(lang, '/');
+const fxHref = getLocalizedPath(lang, '/calc/currency-converter');
+const trendsHref = getLocalizedPath(lang, '/news');
+const guidesHref = getLocalizedPath(lang, '/guides');
+---
+
+<!doctype html>
+<html lang={lang} dir={dir} data-theme="light">
+  <head>
+    <SeoHead {...props} />
+    <script is:inline>
+      (function () {
+        var theme = localStorage.getItem('yallacalc_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    {ADS_CONFIG.globalScripts.monetagTag.enabled && ADS_CONFIG.globalScripts.monetagTag.scriptSrc && (
+      <script
+        src={ADS_CONFIG.globalScripts.monetagTag.scriptSrc}
+        data-zone={ADS_CONFIG.globalScripts.monetagTag.zoneId}
+        async
+        data-cfasync="false"
+      />
+    )}
+    {ADS_CONFIG.globalScripts.propPushMe.enabled && ADS_CONFIG.globalScripts.propPushMe.scriptSrc && (
+      <script src={ADS_CONFIG.globalScripts.propPushMe.scriptSrc} async />
+    )}
+    {SITE_CONFIG.cloudflareAnalyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={`{"token": "${SITE_CONFIG.cloudflareAnalyticsToken}"}`}
+      />
+    )}
+  </head>
+  <body data-active-lang={lang}>
+    <div class="top-ribbon">
+      <span>{ui.ribbonText}</span>
+      <a href={fxHref}>{ui.ribbonCta}</a>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={homeHref} class="brand">
+          <img
+            src="/images/logo.png"
+            alt={SITE_CONFIG.name}
+            class="brand-logo-img"
+            width="32"
+            height="32"
+          />
+          <span>{SITE_CONFIG.name}</span>
+        </a>
+
+        <nav class="nav-links" id="main-nav" aria-label="Main Navigation">
+          <a href={homeHref} class="nav-item">{ui.navHome}</a>
+
+          <div class="mega-wrap" id="mega-wrap">
+            <button type="button" class="nav-item" id="mega-btn" aria-expanded="false">
+              <span>{ui.navCategories}</span>
+              <SvgIcon name="chevron" size={13} />
+            </button>
+            <div class="mega-menu" id="mega-menu">
+              {CALCULATOR_CATEGORIES.map((cat) => (
+                <a href={`${homeHref}#cat-${cat.slug}`} class="mega-link">
+                  <span class="mega-icon">
+                    <SvgIcon name={cat.icon} size={15} />
+                  </span>
+                  <div>
+                    <strong style="display:block; font-size:0.86rem;">{ui.categories[cat.slug].name}</strong>
+                    <span style="font-size:0.75rem; color:var(--text-muted);">{ui.categories[cat.slug].desc}</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <a href={fxHref} class="nav-item">{ui.navFxRates}</a>
+          <a href={trendsHref} class="nav-item">{ui.navTrends}</a>
+          <a href={guidesHref} class="nav-item">{ui.navGuides}</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="header-search-btn" id="open-global-search" aria-label={ui.searchButton}>
+            <SvgIcon name="search" size={14} />
+            <span class="search-kbd-hide">{ui.searchButton}</span>
+            <span class="kbd search-kbd-hide">Ctrl K</span>
+          </button>
+
+          <div class="lang-wrap" id="lang-wrap">
+            <button
+              type="button"
+              class="icon-btn"
+              id="lang-menu-btn"
+              aria-expanded="false"
+              aria-label={ui.languageLabel}
+              title={ui.languageLabel}
+            >
+              <SvgIcon name="globe" size={14} />
+              <span>{lang.toUpperCase()}</span>
+              <SvgIcon name="chevron" size={12} />
+            </button>
+            <div class="lang-menu" id="lang-menu" role="menu">
+              {LANGUAGES.map((code) => {
+                const meta = LANGUAGE_META[code];
+                const targetUrl = getLocalizedPath(code, basePath);
+                return (
+                  <a
+                    href={targetUrl}
+                    class:list={['lang-option', { active: code === lang }]}
+                    data-set-lang={code}
+                    hreflang={meta.hreflang}
+                  >
+                    <span>{meta.nativeName}</span>
+                    <span class="lang-note">{meta.regionNote}</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            title={ui.themeToggleLabel}
+            aria-label={ui.themeToggleLabel}
+          >
+            <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg id="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="display:none;" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <AdSlot slot="headerLeaderboard" />
+    </div>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <div class="container">
+      <AdSlot slot="footerBanner" />
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong>{SITE_CONFIG.name}</strong> — <span>{ui.footerTagline}</span>
+          <br />
+          <span>© {currentYear} {SITE_CONFIG.name} ({SITE_CONFIG.domain})</span>
+        </div>
+        <nav class="footer-links" aria-label="Footer Navigation">
+          <a href={fxHref}>{ui.navFxRates}</a>
+          <a href={trendsHref}>{ui.navTrends}</a>
+          <a href={guidesHref}>{ui.navGuides}</a>
+          <a href={getLocalizedPath(lang, '/about')}>{ui.footerAbout}</a>
+          <a href={getLocalizedPath(lang, '/editorial-policy')}>{ui.footerEditorial}</a>
+          <a href={getLocalizedPath(lang, '/privacy-policy')}>{ui.footerPrivacy}</a>
+          <a href={getLocalizedPath(lang, '/terms')}>{ui.footerTerms}</a>
+          <a href={getLocalizedPath(lang, '/contact')}>{ui.footerContact}</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Global Instant Search Modal -->
+    <dialog
+      id="global-search-modal"
+      class="search-modal"
+      aria-label={ui.searchButton}
+      data-empty={ui.searchEmptyPrompt}
+      data-nores={ui.searchNoResults}
+    >
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <input
+          id="global-search-input"
+          type="search"
+          class="search-input"
+          placeholder={ui.searchPlaceholder}
+        />
+        <button type="button" id="close-global-search" class="icon-btn">{ui.closeLabel}</button>
+      </div>
+      <div id="global-search-results" class="global-search-results">
+        <div style="color:var(--text-muted); font-size:0.86rem; padding:0.5rem;">
+          {ui.searchEmptyPrompt}
+        </div>
+      </div>
+    </dialog>
+
+    {ADS_CONFIG.globalScripts.adsterraSocialBar.enabled && ADS_CONFIG.globalScripts.adsterraSocialBar.scriptSrc && (
+      <script src={ADS_CONFIG.globalScripts.adsterraSocialBar.scriptSrc} async />
+    )}
+
+    <script>
+      const activeLang = document.body.dataset.activeLang || 'en';
+      try {
+        localStorage.setItem('yallacalc_lang', activeLang);
+      } catch {
+        // ignore storage errors
+      }
+
+      function applyTheme(theme: 'dark' | 'light') {
+        document.documentElement.setAttribute('data-theme', theme);
+        try {
+          localStorage.setItem('yallacalc_theme', theme);
+        } catch {
+          // ignore
+        }
+        const sun = document.getElementById('theme-icon-sun');
+        const moon = document.getElementById('theme-icon-moon');
+        if (sun) sun.style.display = theme === 'dark' ? 'block' : 'none';
+        if (moon) moon.style.display = theme === 'dark' ? 'none' : 'block';
+      }
+
+      const initialTheme = (localStorage.getItem('yallacalc_theme') as 'dark' | 'light') || 'light';
+      applyTheme(initialTheme);
+
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      const megaWrap = document.getElementById('mega-wrap');
+      const megaBtn = document.getElementById('mega-btn');
+      const langWrap = document.getElementById('lang-wrap');
+      const langMenuBtn = document.getElementById('lang-menu-btn');
+
+      megaBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        langWrap?.classList.remove('open');
+        const isOpen = megaWrap?.classList.toggle('open');
+        megaBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      langMenuBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        megaWrap?.classList.remove('open');
+        const isOpen = langWrap?.classList.toggle('open');
+        langMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      document.addEventListener('click', () => {
+        megaWrap?.classList.remove('open');
+        langWrap?.classList.remove('open');
+      });
+
+      document.querySelectorAll<HTMLAnchorElement>('[data-set-lang]').forEach((a) => {
+        a.addEventListener('click', () => {
+          const chosen = a.dataset.setLang;
+          if (chosen) {
+            try {
+              localStorage.setItem('yallacalc_lang', chosen);
+            } catch {
+              // ignore
+            }
+          }
+        });
+      });
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mainNav = document.getElementById('main-nav');
+      menuBtn?.addEventListener('click', () => {
+        const isOpen = mainNav?.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      interface SearchItem {
+        type: 'calculator' | 'trend' | 'guide';
+        slug: string;
+        category: string;
+        titles: Record<string, string>;
+        descriptions: Record<string, string>;
+        keywords: string;
+        urls: Record<string, string>;
+      }
+
+      const searchModal = document.getElementById('global-search-modal') as HTMLDialogElement | null;
+      const openSearchBtn = document.getElementById('open-global-search');
+      const closeSearchBtn = document.getElementById('close-global-search');
+      const gInput = document.getElementById('global-search-input') as HTMLInputElement | null;
+      const gResults = document.getElementById('global-search-results');
+      let searchCache: SearchItem[] | null = null;
+
+      async function openGlobalSearch() {
+        searchModal?.showModal();
+        gInput?.focus();
+        if (!searchCache) {
+          try {
+            const res = await fetch('/search-index.json');
+            searchCache = await res.json();
+            renderGlobalResults('');
+          } catch {
+            if (gResults) gResults.innerHTML = '<div>Unable to load search index.</div>';
+          }
+        }
+      }
+
+      function renderGlobalResults(q: string) {
+        if (!searchCache || !gResults) return;
+        const term = q.trim().toLowerCase();
+        const noResMsg = searchModal?.dataset.nores || 'No results found.';
+        const matches = searchCache
+          .filter((item) => {
+            if (!term) return item.type === 'calculator';
+            const titleHit = Object.values(item.titles).some((t) => t.toLowerCase().includes(term));
+            const descHit = Object.values(item.descriptions).some((d) => d.toLowerCase().includes(term));
+            return titleHit || descHit || item.keywords.toLowerCase().includes(term);
+          })
+          .slice(0, 12);
+
+        gResults.innerHTML = matches.length
+          ? matches
+              .map((m) => {
+                const title = m.titles[activeLang] || m.titles.en;
+                const desc = m.descriptions[activeLang] || m.descriptions.en;
+                const href = m.urls[activeLang] || m.urls.en;
+                return `
+                  <a href="${href}" class="global-result-item">
+                    <div style="flex:1; min-width:0;">
+                      <div style="font-weight:700; font-size:0.9rem;">${title}</div>
+                      <div style="font-size:0.78rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${desc}</div>
+                    </div>
+                    <span class="badge-soft">${m.type}</span>
+                  </a>`;
+              })
+              .join('')
+          : `<div style="padding:0.75rem; color:var(--text-muted); font-size:0.86rem;">${noResMsg}</div>`;
+      }
+
+      openSearchBtn?.addEventListener('click', openGlobalSearch);
+      closeSearchBtn?.addEventListener('click', () => searchModal?.close());
+      searchModal?.addEventListener('click', (e) => {
+        if (e.target === searchModal) searchModal.close();
+      });
+      gInput?.addEventListener('input', () => renderGlobalResults(gInput.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openGlobalSearch();
+        }
+      });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>

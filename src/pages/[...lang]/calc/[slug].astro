@@ -1,0 +1,196 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CalculatorWorkspace from '@/components/CalculatorWorkspace.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import ShareBar from '@/components/ShareBar.astro';
+import SvgIcon from '@/components/SvgIcon.astro';
+import { LANGUAGES, getLocalizedPath, type LangCode } from '@/config/languages';
+import { SITE_CONFIG } from '@/config/site';
+import { CALCULATORS, getRelatedCalculators } from '@/i18n/calculators';
+import { UI_STRINGS } from '@/i18n/ui';
+import { getLiveRates, convertRate } from '@/lib/rates';
+import type { CalculatorMeta } from '@/types/content';
+
+export function getStaticPaths() {
+  const paths: Array<{
+    params: { lang: string | undefined; slug: string };
+    props: { lang: LangCode; calc: CalculatorMeta };
+  }> = [];
+
+  for (const lang of LANGUAGES) {
+    for (const calc of CALCULATORS) {
+      paths.push({
+        params: {
+          lang: lang === 'en' ? undefined : lang,
+          slug: calc.slug,
+        },
+        props: { lang, calc },
+      });
+    }
+  }
+  return paths;
+}
+
+const { lang, calc } = Astro.props as { lang: LangCode; calc: CalculatorMeta };
+const ui = UI_STRINGS[lang];
+const basePath = `/calc/${calc.slug}`;
+const pageUrl = new URL(getLocalizedPath(lang, basePath), SITE_CONFIG.url).toString();
+const faqs = calc.faqs[lang] || calc.faqs.en;
+const related = getRelatedCalculators(calc.slug, 3);
+const ratesData = getLiveRates();
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: calc.title[lang],
+  url: pageUrl,
+  description: calc.description[lang],
+  inLanguage: lang,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: ui.navHome,
+      item: new URL(getLocalizedPath(lang, '/'), SITE_CONFIG.url).toString(),
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: calc.shortTitle[lang],
+      item: pageUrl,
+    },
+  ],
+};
+
+const matrixBases = ['USD', 'SAR', 'AED', 'KWD', 'EUR'];
+const matrixTargets = ['EGP', 'SAR', 'AED', 'USD', 'EUR', 'BRL', 'INR', 'JPY'];
+---
+
+<BaseLayout
+  title={calc.title[lang]}
+  description={calc.description[lang]}
+  lang={lang}
+  basePath={basePath}
+  jsonLd={[webAppSchema, faqSchema, breadcrumbSchema]}
+>
+  <nav aria-label="Breadcrumb" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.85rem; display:flex; gap:0.45rem; flex-wrap:wrap;">
+    <a href={getLocalizedPath(lang, '/')}>{ui.navHome}</a>
+    <span>/</span>
+    <span>{ui.categories[calc.category].name}</span>
+    <span>/</span>
+    <span style="color:var(--text); font-weight:600;">{calc.shortTitle[lang]}</span>
+  </nav>
+
+  <header style="margin-bottom:1.35rem;">
+    <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.55rem; flex-wrap:wrap;">
+      <span class="badge-soft">{ui.categories[calc.category].name}</span>
+      <span class="badge-soft">{ui.smartAnalysisBadge}</span>
+    </div>
+    <h1 style="margin:0 0 0.5rem; font-size:clamp(1.6rem, 3.2vw, 2.25rem);">{calc.title[lang]}</h1>
+    <p style="margin:0; color:var(--text-muted); max-width:780px;">{calc.description[lang]}</p>
+  </header>
+
+  <AdSlot slot="inCalculatorTop" />
+
+  <CalculatorWorkspace slug={calc.slug} lang={lang} />
+
+  {calc.slug === 'currency-converter' && (
+    <section class="panel" style="margin-top:1.5rem; overflow-x:auto;">
+      <h2 style="margin-top:0; font-size:1.22rem;">{ui.fxStripTitle}</h2>
+      <p style="margin:0 0 1rem; font-size:0.85rem; color:var(--text-muted);">
+        {ui.fxStripSource} · {ratesData.updatedAt.slice(0, 10)}
+      </p>
+      <table style="width:100%; border-collapse:collapse; font-size:0.86rem; text-align:start;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border); color:var(--text-muted);">
+            <th style="padding:0.55rem 0.6rem; text-align:start;">1 Base</th>
+            {matrixTargets.map((t) => (
+              <th style="padding:0.55rem 0.6rem; text-align:start;">{t}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {matrixBases.map((b) => (
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:0.55rem 0.6rem; font-weight:700;">1 {b}</td>
+              {matrixTargets.map((t) => {
+                const v = convertRate(1, b, t, ratesData.rates);
+                const disp = v >= 100 ? v.toFixed(2) : v >= 10 ? v.toFixed(2) : v.toFixed(4);
+                return <td class="mono-num" style="padding:0.55rem 0.6rem;">{disp}</td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )}
+
+  <AdSlot slot="inArticleNative" />
+
+  <section style="margin-top:2.2rem;">
+    <h2 style="font-size:1.4rem; margin-bottom:0.9rem;">{ui.faqTitle}</h2>
+    <div class="faq-list">
+      {faqs.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>
+            <span>{item.q}</span>
+            <SvgIcon name="chevron" size={16} />
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section style="margin-top:2.2rem;">
+    <h2 style="font-size:1.35rem; margin-bottom:0.9rem;">{ui.relatedCalculators}</h2>
+    <div class="calc-grid">
+      {related.map((rc) => (
+        <a href={getLocalizedPath(lang, `/calc/${rc.slug}`)} class="calc-card">
+          <div class="calc-card-top">
+            <span class="calc-icon-box">
+              <SvgIcon name={rc.icon} size={18} />
+            </span>
+            <span class="badge-soft">{ui.categories[rc.category].name}</span>
+          </div>
+          <h3>{rc.shortTitle[lang]}</h3>
+          <p>{rc.description[lang]}</p>
+          <span class="calc-card-cta">{ui.openCalculator} -&gt;</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <ShareBar
+    title={calc.title[lang]}
+    url={pageUrl}
+    shareLabel={ui.shareTitle}
+    copyLabel={ui.copyLink}
+    copiedLabel={ui.copiedLabel}
+  />
+</BaseLayout>

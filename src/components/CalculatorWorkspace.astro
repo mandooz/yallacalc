@@ -1,0 +1,288 @@
+---
+import SvgIcon from '@/components/SvgIcon.astro';
+import { getLiveRates } from '@/lib/rates';
+import { getCalcSchema, CURRENCY_OPTIONS } from '@/lib/calc-definitions';
+import { computeCalculator } from '@/lib/calc-engine';
+import { CALC_RUNTIME_STRINGS } from '@/i18n/calc-ui';
+import { UI_STRINGS } from '@/i18n/ui';
+import type { LangCode } from '@/config/languages';
+
+interface Props {
+  slug: string;
+  lang: LangCode;
+}
+
+const { slug, lang } = Astro.props;
+const ratesData = getLiveRates();
+const ui = UI_STRINGS[lang];
+const rt = CALC_RUNTIME_STRINGS[lang];
+const schema = getCalcSchema(slug, lang);
+
+const initialInputs: Record<string, string | number> = {};
+for (const field of schema.fields) {
+  initialInputs[field.name] = field.defaultValue;
+}
+
+const initialOutput = computeCalculator(slug, initialInputs, ratesData, rt);
+const payload = JSON.stringify({ slug, ratesData, rt, defaults: initialInputs });
+---
+
+<section
+  class="workspace-grid"
+  id="yc-workspace"
+  data-calc-slug={slug}
+  data-copied-label={ui.copiedLabel}
+>
+  <div class="panel">
+    {schema.presets.length > 0 && (
+      <div style="margin-bottom: 1rem;">
+        <div class="field-label" style="margin-bottom: 0.45rem;">{ui.presetLabel}</div>
+        <div class="preset-row">
+          {schema.presets.map((preset) => (
+            <button
+              type="button"
+              class="preset-btn"
+              data-preset={JSON.stringify(preset.values)}
+            >
+              {rt.presets[preset.labelKey] || preset.labelKey}
+            </button>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <form id="yc-calc-form" class="form-grid" onsubmit="return false;">
+      {schema.fields.map((field) => {
+        const label = rt.fields[field.labelKey] || rt.common[field.labelKey as keyof typeof rt.common] || field.labelKey;
+        return (
+          <div class:list={['field-group', { full: field.fullWidth }]}>
+            <label class="field-label" for={`fld-${field.name}`}>{label}</label>
+            {field.type === 'currency' ? (
+              <select class="field-select" id={`fld-${field.name}`} name={field.name}>
+                {CURRENCY_OPTIONS.map((code) => (
+                  <option value={code} selected={String(field.defaultValue) === code}>
+                    {code} — {ui.currencyNames[code] || code}
+                  </option>
+                ))}
+              </select>
+            ) : field.type === 'select' && field.options ? (
+              <select class="field-select" id={`fld-${field.name}`} name={field.name}>
+                {field.options.map((opt) => (
+                  <option value={opt.value} selected={String(field.defaultValue) === opt.value}>
+                    {rt.options[opt.labelKey] || opt.labelKey}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                class="field-input mono-num"
+                type="number"
+                id={`fld-${field.name}`}
+                name={field.name}
+                value={field.defaultValue}
+                min={field.min}
+                max={field.max}
+                step={field.step || 'any'}
+              />
+            )}
+          </div>
+        );
+      })}
+    </form>
+
+    <div class="workspace-actions">
+      <span style="font-size:0.78rem; color:var(--text-muted);">{ui.calculateHint}</span>
+      <button type="button" class="btn btn-outline" id="yc-reset-btn" style="padding:0.42rem 0.85rem; font-size:0.8rem;">
+        {ui.resetLabel}
+      </button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="kpi-grid" id="yc-kpi-grid">
+      {initialOutput.kpis.map((kpi) => (
+        <div class:list={['kpi-card', { primary: kpi.primary }]}>
+          <div class="kpi-label">{kpi.label}</div>
+          <div class="kpi-value mono-num">{kpi.value}</div>
+        </div>
+      ))}
+    </div>
+
+    <div id="yc-meter-wrap" style={initialOutput.meter ? '' : 'display:none;'}>
+      <div style="display:flex; justify-content:space-between; font-size:0.76rem; font-weight:700; color:var(--text-muted);">
+        <span id="yc-meter-lbl-a">{initialOutput.meter?.labelA || ''}</span>
+        <span id="yc-meter-lbl-b">{initialOutput.meter?.labelB || ''}</span>
+      </div>
+      <div class="meter-bar">
+        <div
+          id="yc-meter-fill-a"
+          class="meter-fill-a"
+          style={`width:${initialOutput.meter ? initialOutput.meter.ratioA : 50}%`}
+        />
+        <div
+          id="yc-meter-fill-b"
+          class="meter-fill-b"
+          style={`width:${initialOutput.meter ? 100 - initialOutput.meter.ratioA : 50}%`}
+        />
+      </div>
+    </div>
+
+    <div class="smart-insight-card" aria-live="polite">
+      <div class="smart-badge">
+        <SvgIcon name="sparkles" size={14} />
+        <span>{ui.smartAnalysisBadge}</span>
+      </div>
+      <div id="yc-insight-headline" style="font-weight:700; font-size:0.96rem; color:var(--text);">
+        {initialOutput.insightHeadline}
+      </div>
+      <ul id="yc-insight-list" class="smart-list">
+        {initialOutput.insightBullets.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="workspace-actions">
+      <span style="font-size:0.76rem; color:var(--text-muted);">
+        {ui.fxStripSource} · {ratesData.updatedAt.slice(0, 10)}
+      </span>
+      <button
+        type="button"
+        class="btn btn-primary"
+        id="yc-copy-summary"
+        data-copy-text={initialOutput.copyText}
+        style="padding:0.46rem 0.95rem; font-size:0.82rem;"
+      >
+        <SvgIcon name="copy" size={14} />
+        <span>{ui.copyResultLabel}</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="yc-calc-payload" set:html={payload}></script>
+
+<script>
+  import { computeCalculator } from '@/lib/calc-engine';
+  import type { CalcRuntimeStrings } from '@/i18n/calc-ui';
+  import type { RatesData } from '@/types/content';
+
+  const payloadEl = document.getElementById('yc-calc-payload');
+  const workspace = document.getElementById('yc-workspace');
+  const form = document.getElementById('yc-calc-form') as HTMLFormElement | null;
+
+  if (payloadEl && workspace && form) {
+    const payload = JSON.parse(payloadEl.textContent || '{}') as {
+      slug: string;
+      ratesData: RatesData;
+      rt: CalcRuntimeStrings;
+      defaults: Record<string, string | number>;
+    };
+
+    const kpiGrid = document.getElementById('yc-kpi-grid');
+    const meterWrap = document.getElementById('yc-meter-wrap');
+    const meterLblA = document.getElementById('yc-meter-lbl-a');
+    const meterLblB = document.getElementById('yc-meter-lbl-b');
+    const meterFillA = document.getElementById('yc-meter-fill-a');
+    const meterFillB = document.getElementById('yc-meter-fill-b');
+    const headlineEl = document.getElementById('yc-insight-headline');
+    const listEl = document.getElementById('yc-insight-list');
+    const copyBtn = document.getElementById('yc-copy-summary') as HTMLButtonElement | null;
+    const resetBtn = document.getElementById('yc-reset-btn');
+
+    function collectInputs(): Record<string, string | number> {
+      const data: Record<string, string | number> = {};
+      if (!form) return data;
+      const elements = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select');
+      elements.forEach((el) => {
+        if (!el.name) return;
+        data[el.name] = el.type === 'number' ? Number(el.value || 0) : el.value;
+      });
+      return data;
+    }
+
+    function escapeHtml(s: string): string {
+      return s
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function recalculate() {
+      const inputs = collectInputs();
+      const res = computeCalculator(payload.slug, inputs, payload.ratesData, payload.rt);
+
+      if (kpiGrid) {
+        kpiGrid.innerHTML = res.kpis
+          .map(
+            (k) => `
+            <div class="kpi-card${k.primary ? ' primary' : ''}">
+              <div class="kpi-label">${escapeHtml(k.label)}</div>
+              <div class="kpi-value mono-num">${escapeHtml(k.value)}</div>
+            </div>`
+          )
+          .join('');
+      }
+
+      if (meterWrap && meterFillA && meterFillB && meterLblA && meterLblB) {
+        if (res.meter) {
+          meterWrap.style.display = '';
+          meterLblA.textContent = res.meter.labelA;
+          meterLblB.textContent = res.meter.labelB;
+          meterFillA.style.width = `${res.meter.ratioA}%`;
+          meterFillB.style.width = `${100 - res.meter.ratioA}%`;
+        } else {
+          meterWrap.style.display = 'none';
+        }
+      }
+
+      if (headlineEl) headlineEl.textContent = res.insightHeadline;
+      if (listEl) {
+        listEl.innerHTML = res.insightBullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('');
+      }
+      if (copyBtn) copyBtn.dataset.copyText = res.copyText;
+    }
+
+    form.addEventListener('input', recalculate);
+    form.addEventListener('change', recalculate);
+
+    document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        try {
+          const vals = JSON.parse(btn.dataset.preset || '{}') as Record<string, string | number>;
+          Object.entries(vals).forEach(([k, v]) => {
+            const field = form.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | null;
+            if (field) field.value = String(v);
+          });
+          recalculate();
+        } catch {
+          // ignore malformed preset
+        }
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      Object.entries(payload.defaults).forEach(([k, v]) => {
+        const field = form.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | null;
+        if (field) field.value = String(v);
+      });
+      recalculate();
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      const text = copyBtn.dataset.copyText || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const span = copyBtn.querySelector('span');
+        if (!span) return;
+        const orig = span.textContent;
+        span.textContent = workspace.dataset.copiedLabel || 'Copied';
+        setTimeout(() => {
+          span.textContent = orig;
+        }, 1600);
+      } catch {
+        // ignore
+      }
+    });
+  }
+</script>

@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ShareBar from '@/components/ShareBar.astro';
+import { getLangStaticPaths } from '@/lib/routes';
+import { getLocalizedPath, type LangCode } from '@/config/languages';
+import { SITE_CONFIG } from '@/config/site';
+import { UI_STRINGS } from '@/i18n/ui';
+import { getAllGuides } from '@/lib/content';
+
+export function getStaticPaths() {
+  return getLangStaticPaths();
+}
+
+const { lang } = Astro.props as { lang: LangCode };
+const ui = UI_STRINGS[lang];
+const guides = getAllGuides();
+const pageUrl = new URL(getLocalizedPath(lang, '/guides'), SITE_CONFIG.url).toString();
+---
+
+<BaseLayout
+  title={ui.homeGuidesTitle}
+  description={ui.homeGuidesSub}
+  lang={lang}
+  basePath="/guides"
+>
+  <section class="panel" style="margin-bottom:1.5rem;">
+    <h1 style="margin:0 0 0.45rem; font-size:clamp(1.6rem, 3vw, 2.15rem);">{ui.homeGuidesTitle}</h1>
+    <p style="margin:0; color:var(--text-muted);">{ui.homeGuidesSub}</p>
+  </section>
+
+  <section class="content-grid">
+    {guides.map((guide) => {
+      const loc = guide.locales[lang] || guide.locales.en;
+      return (
+        <article class="editorial-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="badge-soft">{guide.readTimeMin} {ui.readTimeSuffix}</span>
+          </div>
+          <h3>
+            <a href={getLocalizedPath(lang, `/guides/${guide.slug}`)} style="color:inherit;">
+              {loc.title}
+            </a>
+          </h3>
+          <p>{loc.subtitle}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:0.25rem;">
+            <a href={getLocalizedPath(lang, `/guides/${guide.slug}`)} style="font-size:0.84rem; font-weight:700;">
+              {ui.readMore}
+            </a>
+            <a href={getLocalizedPath(lang, `/calc/${guide.relatedCalcSlug}`)} class="badge-soft">
+              {ui.tryRelatedCalc}
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <ShareBar
+    title={ui.homeGuidesTitle}
+    url={pageUrl}
+    shareLabel={ui.shareTitle}
+    copyLabel={ui.copyLink}
+    copiedLabel={ui.copiedLabel}
+  />
+</BaseLayout>

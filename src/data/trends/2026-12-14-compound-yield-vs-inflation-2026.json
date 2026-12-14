@@ -1,0 +1,89 @@
+{
+  "slug": "2026-12-14-compound-yield-vs-inflation-2026",
+  "category": "Personal Finance",
+  "publishedAt": "2026-12-14T01:50:00.000Z",
+  "sourceName": "YallaCalc Wealth Desk",
+  "relatedCalcSlug": "compound-interest",
+  "locales": {
+    "en": {
+      "title": "Real Yield Math: Why Inflation-Adjusted Compounding Beats Idle Cash",
+      "whyItMatters": "Even modest 5% annual inflation erodes nearly 39% of idle cash purchasing power over a decade unless capital earns compounding returns.",
+      "summary": "Evaluating savings certificates, index funds, and monthly contributions on an inflation-adjusted basis prevents nominal-number illusions and highlights the power of consistent monthly deposits.",
+      "takeaways": [
+        "Always inspect real purchasing power alongside nominal future balance.",
+        "Automating monthly contributions often matters more than chasing extra 1% yield.",
+        "Use the Rule of 72 to gauge doubling timelines across investment horizons."
+      ]
+    },
+    "ar": {
+      "title": "رياضيات العائد الحقيقي: لماذا تحمي الفائدة المركبة ثروتك من تآكل التضخم؟",
+      "whyItMatters": "تضخم سنوي بنسبة 10% يفقد النقود الراكدة أكثر من نصف قوتها الشرائية خلال 7 سنوات ما لم تُستثمر بعائد يتفوق عليه.",
+      "summary": "مقارنة شهادات الادخار وأدوات النمو مع خصم التضخم السنوي تمنحك الصورة الحقيقية لقيمة أموالك في المستقبل، وتبرز أثر الاستمرارية الشهرية في بناء الأمان المالي في مصر والخليج.",
+      "takeaways": [
+        "راقب دائماً القوة الشرائية الصافية بعد التضخم لا الرقم الاسمي فقط.",
+        "الالتزام بإيداع شهري ثابت يصنع فارقاً أكبر من محاولة توقيت السوق.",
+        "استخدم قاعدة 72 لمعرفة متى يتضاعف رأس مالك."
+      ]
+    },
+    "es": {
+      "title": "Rendimiento Real vs Inflación: El Poder del Aporte Mensual Compuesto",
+      "whyItMatters": "Sin rendimiento compuesto, incluso una inflación del 5% anual reduce casi un 39% tu poder de compra en diez años.",
+      "summary": "Calcular tus inversiones descontando la inflación revela la riqueza real futura y demuestra el impacto de la constancia mensual.",
+      "takeaways": [
+        "Evalúa siempre tu patrimonio en dinero real ajustado por inflación.",
+        "La disciplina mensual pesa más que intentar acertar el mercado.",
+        "Calcula tu punto de duplicación con la Regla del 72."
+      ]
+    },
+    "fr": {
+      "title": "Rendement Réel et Inflation : Pourquoi l’Épargne Régulière Gagne Toujours",
+      "whyItMatters": "Même 4 % à 5 % d’inflation amputent fortement le pouvoir d’achat des liquidités non investies sur 10 ans.",
+      "summary": "Simuler vos versements mensuels avec ajustement d’inflation met en évidence la vraie valeur future de votre patrimoine.",
+      "takeaways": [
+        "Suivez toujours le capital réel net d’inflation.",
+        "La régularité des versements amplifie la capitalisation.",
+        "Vérifiez la règle de 72 dans notre simulateur."
+      ]
+    },
+    "de": {
+      "title": "Realrendite vs. Inflation: Warum Zinseszins Bargeld klar schlägt",
+      "whyItMatters": "Schon 4–5 % jährliche Teuerung entwertet unverzinstes Bargeld über zehn Jahre spürbar.",
+      "summary": "Der inflationsbereinigte Zinseszinsrechner zeigt die tatsächliche zukünftige Kaufkraft Ihrer monatlichen Sparraten.",
+      "takeaways": [
+        "Immer reale Kaufkraft statt nur Nominalwerte prüfen.",
+        "Kontinuierliche Sparraten schlagen Timing-Versuche.",
+        "72er-Regel zur schnellen Verdopplungs-Kontrolle nutzen."
+      ]
+    },
+    "pt": {
+      "title": "Juro Real vs Inflação: Como Proteger o Poder de Compra no Longo Prazo",
+      "whyItMatters": "Mesmo uma inflação moderada corrói grande parte do dinheiro parado em conta sem rendimento composto.",
+      "summary": "Simular aportes mensais descontando a inflação mostra o ganho real de patrimônio em BRL, USD ou EUR.",
+      "takeaways": [
+        "Observe sempre o saldo futuro já descontada a inflação.",
+        "Aumentar o aporte mensal acelera muito o resultado.",
+        "Compare cenários na Calculadora de Juros Compostos."
+      ]
+    },
+    "hi": {
+      "title": "रियल रिटर्न बनाम महंगाई: चक्रवृद्धि निवेश नकदी से बेहतर क्यों है?",
+      "whyItMatters": "बिना निवेश के रखी नकदी 6%–7% सालाना महंगाई में एक दशक में अपनी आधी क्रय शक्ति खो सकती है।",
+      "summary": "महंगाई-समायोजित चक्रवृद्धि गणना आपको भविष्य में धन की वास्तविक कीमत दिखाती है।",
+      "takeaways": [
+        "हमेशा महंगाई के बाद का वास्तविक मूल्य देखें।",
+        "नियमित मासिक SIP/निवेश सबसे बड़ा अंतर लाता है।",
+        "72 के नियम से दोगुना होने की अवधि जानें।"
+      ]
+    },
+    "ja": {
+      "title": "実質利回りとインフレ：現金保有だけでは資産が目減りする数学的理由",
+      "whyItMatters": "年率3〜5%の物価上昇でも、利回りのない現金は10年で大きく実質購買力を失います。",
+      "summary": "インフレ率を加味した複利シミュレーションにより、毎月の積立投資が長期購買力をどれだけ守れるかが明確になります。",
+      "takeaways": [
+        "名目金額ではなくインフレ調整後の実質価値を確認する。",
+        "毎月の積立額を15%増やすだけでも将来の差は大きい。",
+        "72の法則で資産倍増の目安年数を把握しよう。"
+      ]
+    }
+  }
+}

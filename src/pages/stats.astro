@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { LANGUAGES } from '@/config/languages';
+import { CALCULATORS } from '@/i18n/calculators';
+import { getAllTrends, getAllGuides } from '@/lib/content';
+import { getLiveRates } from '@/lib/rates';
+
+const rates = getLiveRates();
+const trends = getAllTrends();
+const guides = getAllGuides();
+const totalStaticCalcPages = CALCULATORS.length * LANGUAGES.length;
+---
+
+<BaseLayout
+  title="Internal Telemetry & Build Stats"
+  description="Private internal health and localization matrix for YallaCalc."
+  lang="en"
+  basePath="/stats"
+  noindex={true}
+  includeHreflang={false}
+>
+  <section class="panel" style="padding:1.6rem;">
+    <h1 style="margin-top:0;">Internal Build Telemetry</h1>
+    <p style="color:var(--text-muted); margin-bottom:1.2rem;">
+      Private diagnostics page (noindex, excluded from sitemap and navigation).
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi-card primary">
+        <div class="kpi-label">Localized Calculator Pages</div>
+        <div class="kpi-value mono-num">{totalStaticCalcPages}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Supported Languages</div>
+        <div class="kpi-value mono-num">{LANGUAGES.length}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">FX Currencies Synced</div>
+        <div class="kpi-value mono-num">{Object.keys(rates.rates).length}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Trends + Guides</div>
+        <div class="kpi-value mono-num">{trends.length + guides.length}</div>
+      </div>
+    </div>
+    <p style="font-size:0.84rem; color:var(--text-muted); margin-top:1rem;">
+      FX Source: {rates.source} · Last Updated: {rates.updatedAt}
+    </p>
+  </section>
+</BaseLayout>

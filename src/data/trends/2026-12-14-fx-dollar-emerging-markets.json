@@ -1,0 +1,89 @@
+{
+  "slug": "2026-12-14-fx-dollar-emerging-markets",
+  "category": "FX & Markets",
+  "publishedAt": "2026-12-14T02:30:00.000Z",
+  "sourceName": "open.er-api.com + YallaCalc Macro Desk",
+  "relatedCalcSlug": "currency-converter",
+  "locales": {
+    "en": {
+      "title": "USD Cross-Rates Snapshot: EGP, BRL, INR & JPY Remittance Impact",
+      "whyItMatters": "With USD trading around 54.09 EGP, 5.74 BRL, 92.55 INR, and 161.40 JPY, hidden bank spreads of 2%–3.5% quietly cost cross-border earners thousands annually.",
+      "summary": "Live exchange data shows Gulf currencies (SAR at 3.75 and AED at 3.6725 per USD) remaining tightly anchored, keeping GCC-to-Egypt and GCC-to-India remittance purchasing power highly predictable. Comparing interbank mid-market rates before transferring helps remote teams preserve net income.",
+      "takeaways": [
+        "1 USD = 54.09 EGP · 1 SAR = 14.42 EGP · 1 AED = 14.73 EGP at mid-market.",
+        "A 2.5% card or bank FX markup on a $2,000 transfer costs roughly $50 per transaction.",
+        "Always check both mid-market rate and transfer fees before locking international invoices."
+      ]
+    },
+    "ar": {
+      "title": "قراءة أسعار الصرف الحية: الدولار والريال والدرهم أمام الجنيه والعملات العالمية",
+      "whyItMatters": "مع تداول الدولار قرب 54.09 جنيه مصري والريال السعودي عند 3.75 للدولار، قد تلتهم فروق البنوك والبطاقات (2%–3.5%) مبالغ كبيرة من التحويلات والمدخرات السنوية.",
+      "summary": "تُظهر بيانات open.er-api.com استقرار ربط الريال السعودي (3.75) والدرهم الإماراتي (3.6725) أمام الدولار، مما يمنح العاملين في الخليج وضوحاً في قيمة تحويلاتهم لمصر (نحو 14.42 جنيه للريال و14.73 جنيه للدرهم). حساب هامش البنك قبل التحويل يحمي صافي دخلك.",
+      "takeaways": [
+        "السعر الوسطي التقريبي: 1 دولار = 54.09 جنيه · 1 ريال = 14.42 جنيه · 1 درهم = 14.73 جنيه.",
+        "عمولة صرف بنسبة 2.5% على تحويل بقيمة 2,000 دولار تعني خسارة 50 دولاراً في العملية الواحدة.",
+        "قارن دائماً السعر الوسطي الرسمي بالمبلغ النهائي المستلم قبل التحويل."
+      ]
+    },
+    "es": {
+      "title": "Panorama Cambiario: Impacto del Dólar en Remesas y Salarios Globales",
+      "whyItMatters": "Con el USD en 0.927 EUR, 5.74 BRL y 54.09 EGP, los márgenes bancarios ocultos del 2% al 3.5% reducen de forma silenciosa los ingresos remotos.",
+      "summary": "Las tasas oficiales diarias muestran estabilidad en divisas ancladas del Golfo mientras los trabajadores remotos en Latinoamérica y Europa comparan el tipo interbancario frente al tipo bancario para optimizar cada cobro internacional.",
+      "takeaways": [
+        "Verifica siempre el tipo medio interbancario antes de aceptar una conversión automática.",
+        "Un spread del 2.5% sobre $2,000 equivale a $50 perdidos en comisiones.",
+        "Usa nuestra calculadora de divisas para simular comisiones bancarias exactas."
+      ]
+    },
+    "fr": {
+      "title": "Taux de Change en Direct : Protéger ses Revenus Contre les Marges Bancaires",
+      "whyItMatters": "Avec l’USD autour de 0,927 EUR et 54,09 EGP, un spread bancaire de 2,5 % réduit sensiblement la valeur nette de vos transferts et factures.",
+      "summary": "Les données quotidiennes confirment la stabilité des devises du Golfe indexées sur le dollar et soulignent l’intérêt de comparer systématiquement le taux interbancaire avant tout virement international.",
+      "takeaways": [
+        "Comparez toujours le taux interbancaire avec l’offre de votre banque.",
+        "Un écart de 2,5 % coûte 50 $ sur chaque virement de 2 000 $.",
+        "Simulez la perte de spread directement dans le convertisseur YallaCalc."
+      ]
+    },
+    "de": {
+      "title": "Devisen-Update: Wie Bank-Spreads Auslandsgehälter und Überweisungen kürzen",
+      "whyItMatters": "Bei einem Kurs von rund 0,927 EUR je USD oder 161,40 JPY kosten versteckte 2,5 %-Spreads oft mehrere Hundert Euro pro Jahr.",
+      "summary": "Die täglichen Daten von open.er-api.com ermöglichen den exakten Vergleich zwischen Interbanken-Mittelkurs und Bankabrechnung – unverzichtbar für Remote-Verträge und Überweisungen.",
+      "takeaways": [
+        "Mittelkurs vor jeder größeren Überweisung prüfen.",
+        "2,5 % Bankaufschlag bedeuten 50 $ Verlust pro 2.000 $ Transfer.",
+        "Unser Währungsrechner zeigt den Nettoverlust sofort an."
+      ]
+    },
+    "pt": {
+      "title": "Câmbio Hoje: O Impacto do Dólar a 5,74 BRL em Remessas e Trabalho Remoto",
+      "whyItMatters": "Com o dólar perto de 5,74 BRL, tarifas e spreads bancários de 2% a 3,5% fazem grande diferença no valor líquido recebido no Brasil.",
+      "summary": "Acompanhar o câmbio comercial diário ajuda profissionais que recebem em USD ou EUR a escolher contas globais mais econômicas e planejar aportes.",
+      "takeaways": [
+        "Confira sempre a cotação comercial antes de converter.",
+        "Um spread de 2,5% sobre US$ 2.000 custa US$ 50 na operação.",
+        "Simule diferentes taxas de banco no Conversor de Moedas."
+      ]
+    },
+    "hi": {
+      "title": "लाइव FX विश्लेषण: 92.55 INR और खाड़ी रेमिटेंस में बैंक स्प्रेड का असर",
+      "whyItMatters": "USD के 92.55 INR और AED के ~25.20 INR के आसपास रहने से 2%–3% का बैंक मार्कअप हर रेमिटेंस पर बड़ा खर्च बन जाता है।",
+      "summary": "आधिकारिक दैनिक दरों से पता चलता है कि खाड़ी देशों से भारत भेजे जाने वाले धन में मिड-मार्केट दर और बैंक शुल्क की तुलना करके हजारों रुपये बचाए जा सकते हैं।",
+      "takeaways": [
+        "ट्रांसफर से पहले हमेशा मिड-मार्केट दर जांचें।",
+        "2.5% स्प्रेड का मतलब हर $2,000 पर $50 की कटौती है।",
+        "मुद्रा कन्वर्टर में सटीक नेट राशि देखें।"
+      ]
+    },
+    "ja": {
+      "title": "最新為替レポート：1ドル161.40円時代に外貨スプレッドを抑える重要性",
+      "whyItMatters": "ドル円が161円台で推移する中、銀行やカードの2〜3.5%の為替手数料は外貨収入や海外送金の手取りを大きく左右します。",
+      "summary": "open.er-api.comの日次レートを基に仲値と実勢受取額の差を確認することで、海外クライアント報酬や外貨決済のコストを明確に把握できます。",
+      "takeaways": [
+        "決済・送金前に必ず仲値（ミッドマーケットレート）を確認する。",
+        "2.5%のスプレッドは2,000ドルの送金あたり約50ドルの損失に相当。",
+        "通貨換算ツールでスプレッド控除後の純額を即時試算可能。"
+      ]
+    }
+  }
+}

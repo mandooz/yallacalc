@@ -1,0 +1,80 @@
+{
+  "slug": "compound-interest-inflation-strategy",
+  "publishedAt": "2026-12-14T01:30:00.000Z",
+  "readTimeMin": 4,
+  "relatedCalcSlug": "compound-interest",
+  "locales": {
+    "en": {
+      "title": "Compound Interest & Real Inflation-Adjusted Wealth Guide",
+      "subtitle": "How to calculate effective APY, apply the Rule of 72, and protect long-term savings against inflation.",
+      "keyFormula": "FV = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) - 1) / (r/n)]",
+      "sections": [
+        { "heading": "1. Nominal Return vs. Real Purchasing Power", "body": "Earning 18% nominal yield during 15% inflation yields roughly 2.6% real purchasing power growth. Always divide (1 + nominal) by (1 + inflation) − 1 to verify true wealth creation." },
+        { "heading": "2. Why Consistency Beats Timing", "body": "Automated monthly contributions smoothly buy across market highs and dips while dramatically expanding the base on which future interest compounds." }
+      ]
+    },
+    "ar": {
+      "title": "الدليل الشامل للفائدة المركبة وحماية المدخرات من التضخم",
+      "subtitle": "كيف تحسب العائد السنوي الفعلي (APY)، وتستخدم قاعدة 72، وتقيس القوة الشرائية الحقيقية بالجنيه والريال والدولار.",
+      "keyFormula": "FV = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) - 1) / (r/n)]",
+      "sections": [
+        { "heading": "١. العائد الاسمي مقابل القوة الشرائية الحقيقية", "body": "تحقيق عائد اسمي 22% في ظل تضخم 18% يعني نمواً حقيقياً بنحو 3.4% فقط. لذلك تحسب حاسبة YallaCalc القيمة الحقيقية بقوة شراء اليوم لا الأرقام الورقية فقط." },
+        { "heading": "٢. سر الإيداع الشهري المنتظم", "body": "إضافة مبلغ ثابت شهرياً — حتى لو بدا صغيراً في البداية — يتضاعف بعد السنة الخامسة ليصبح محرك النمو الرئيسي في محفظتك." }
+      ]
+    },
+    "es": {
+      "title": "Guía de Interés Compuesto y Protección frente a la Inflación",
+      "subtitle": "Domina el cálculo de la tasa efectiva anual, la Regla del 72 y el poder adquisitivo real.",
+      "keyFormula": "FV = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) - 1) / (r/n)]",
+      "sections": [
+        { "heading": "1. Rendimiento Nominal vs. Real", "body": "Descontar la inflación revela cuánto crecerá realmente tu capacidad de compra con el paso de los años." },
+        { "heading": "2. Disciplina de Aportes Mensuales", "body": "La constancia mensual suele pesar más en el saldo final que pequeñas variaciones en la tasa anual." }
+      ]
+    },
+    "fr": {
+      "title": "Guide des Intérêts Composés et du Rendement Réel Net d’Inflation",
+      "subtitle": "Comprendre le rendement annuel effectif, la règle de 72 et la capitalisation mensuelle.",
+      "keyFormula": "FV = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) - 1) / (r/n)]",
+      "sections": [
+        { "heading": "1. Rendement Nominal vs. Pouvoir d’Achat", "body": "Ajuster par l’inflation permet de mesurer la valeur réelle future exprimée en euros ou dollars d’aujourd’hui." },
+        { "heading": "2. L’Effet Boule de Neige", "body": "Les versements mensuels réguliers accélèrent fortement la courbe de croissance après la cinquième année." }
+      ]
+    },
+    "de": {
+      "title": "Leitfaden: Zinseszins und inflationsbereinigter Vermögensaufbau",
+      "subtitle": "Effektivzins verstehen, 72er-Regel anwenden und reale Kaufkraft sichern.",
+      "keyFormula": "FV = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) - 1) / (r/n)]",
+      "sections": [
+        { "heading": "1. Nominal vs. Real", "body": "Nur eine Rendite oberhalb der Inflationsrate steigert langfristig Ihre reale Kaufkraft." },
+        { "heading": "2. Monatliche Sparraten nutzen", "body": "Regelmäßige Einzahlungen glätten Marktschwankungen und erhöhen den Zinseszinseffekt deutlich." }
+      ]
+    },
+    "pt": {
+      "title": "Guia Completo de Juros Compostos e Juro Real",
+      "subtitle": "Aprenda a calcular a taxa efetiva, aplicar a Regra dos 72 e vencer a inflação.",
+      "keyFormula": "FV = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) - 1) / (r/n)]",
+      "sections": [
+        { "heading": "1. Juro Nominal vs. Real", "body": "Sempre desconte a inflação para enxergar o ganho verdadeiro de poder de compra." },
+        { "heading": "2. Constância nos Aportes", "body": "Aportes mensais consistentes transformam o efeito exponencial no maior aliado do patrimônio." }
+      ]
+    },
+    "hi": {
+      "title": "चक्रवृद्धि ब्याज और महंगाई-समायोजित धन निर्माण गाइड",
+      "subtitle": "प्रभावी APY, Rule of 72 और दीर्घकालिक क्रय शक्ति की सुरक्षा को समझें।",
+      "keyFormula": "FV = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) - 1) / (r/n)]",
+      "sections": [
+        { "heading": "1. नॉमिनल बनाम रियल रिटर्न", "body": "महंगाई घटाने के बाद ही पता चलता है कि आपकी वास्तविक क्रय शक्ति कितनी बढ़ी।" },
+        { "heading": "2. नियमित मासिक निवेश", "body": "हर महीने निश्चित राशि जोड़ने से समय के साथ कंपाउंडिंग कई गुना तेज हो जाती है।" }
+      ]
+    },
+    "ja": {
+      "title": "複利運用とインフレ調整後実質リターンの完全ガイド",
+      "subtitle": "実効利回り・72の法則・インフレ控除後の購買力計算をわかりやすく解説。",
+      "keyFormula": "FV = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) - 1) / (r/n)]",
+      "sections": [
+        { "heading": "1. 名目利回りと実質利回りの違い", "body": "年利からインフレ率を加味した実質購買力を算出することで、将来の生活防衛力を正確に測れます。" },
+        { "heading": "2. 毎月積立が生む指数関数的成長", "body": "運用期間が10年を超えると運用益が元本を上回り、雪だるま効果が一気に加速します。" }
+      ]
+    }
+  }
+}
