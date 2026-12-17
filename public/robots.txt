@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /stats
+Disallow: /*?q=
 
 Sitemap: https://yallacalc.com/sitemap-index.xml
