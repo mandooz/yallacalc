@@ -1,0 +1,12 @@
+# YallaCalc
+
+> Multilingual 8-language financial, FX currency, salary tax, mortgage, compound interest, and creator RPM calculator hub with daily live exchange rates.
+
+## Core Tools
+- [All Financial Calculators (English)](https://yallacalc.com/): Live FX, compound interest, mortgage, salary tax, freelance pricing, and YouTube RPM calculators.
+- [الحاسبات المالية (العربية)](https://yallacalc.com/ar): حاسبات أسعار الصرف والرواتب والادخار والقروض باللغة العربية.
+
+## World360 Network
+- [TrueSalaryMap](https://salary.world360hub.com): Side-by-side 33-city job offer net savings simulator.
+- [VisaPulse](https://visa.world360hub.com): Reverse travel matcher by passport, budget & weather.
+- [World360 AI Tools Radar](https://world360hub.com): Daily AI tools & open-source alternatives.
